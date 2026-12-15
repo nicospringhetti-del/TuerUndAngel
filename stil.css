@@ -263,4 +263,6 @@ footer .themen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .8rem
   html { scroll-behavior: auto; }
   .gang { height: auto; }
   .buehne { position: relative; top: 0; }
+  .gang > #innentext { width: auto; background: var(--tief); color: #fff; padding: clamp(3rem, 6vw, 6rem) var(--rand); }
+  .gang > #innentext p + p { margin-top: 1.2rem; }
 }
