@@ -92,7 +92,100 @@ footer p { max-width: 38em; }
 .recht h2 { font-size: 1.25rem; letter-spacing: 0; margin: 1.8rem 0 .4rem; }
 
 footer .themen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .8rem 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .18); }
-.lesen { margin-top: 1.6rem; font-size: 1rem; color: var(--grau); max-width: 34rem; }
+.lesen { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .6rem 2rem; }
+.lesen a { text-underline-offset: .3em; }
+
+/* Haus zum Anklicken */
+.haus-teil { background: var(--hell); padding: clamp(3.5rem, 7vw, 7rem) var(--rand); }
+.haus { display: grid; grid-template: "bild kopf" auto "bild rat" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 6rem); align-items: start; }
+.haus-kopf { grid-area: kopf; }
+.haus-rat { grid-area: rat; }
+.haus-zeichnung { grid-area: bild; position: sticky; top: calc(var(--kopf) + 1.5rem); }
+.haus-bild { width: 100%; max-height: calc(100vh - var(--kopf) - 3rem); }
+.haus-kopf .vor { margin-top: 1.4rem; font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; max-width: 27em; }
+.teil { cursor: pointer; transition: color .2s; }
+.teil .flaeche { fill: transparent; }
+.teil .punkt { fill: #fff; stroke: var(--rot); stroke-width: 4; transition: fill .2s; }
+.teil:hover { color: #2f6184; }
+.teil.fertig .punkt { fill: var(--rot); }
+.teil.an { color: var(--rot); }
+.teil.an .punkt { fill: var(--rot); stroke: #fff; }
+.haus-frage { background: #fff; padding: clamp(1.4rem, 2.5vw, 2.4rem); margin-top: 2.2rem; }
+.haus-frage h3 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); line-height: 1.15; }
+.haus-frage h3:focus { outline: 0; }
+.haus-zahl { color: var(--grau); font-size: 1rem; margin-bottom: .5rem; }
+.haus-wahl { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+.haus-wahl button { font: inherit; color: var(--blau); background: #fff; border: 2px solid var(--blau); border-radius: 0; padding: .75rem 1.15rem; cursor: pointer; }
+.haus-wahl button:hover:enabled { background: var(--blau); color: #fff; }
+.haus-wahl button:disabled { cursor: default; border-color: #b9c4cd; color: var(--grau); }
+.haus-wahl button.getippt { text-decoration: line-through; }
+.haus-wahl button.richtig { background: var(--blau); border-color: var(--blau); color: #fff; text-decoration: none; }
+.haus-antwort p { margin-top: 1rem; max-width: 34em; }
+.haus-antwort .haus-urteil { font: 500 1.35rem/1.3 "Space Grotesk", Arial, sans-serif; margin-top: 1.5rem; }
+.haus-antwort .haus-praxis { color: var(--grau); }
+.haus-antwort .knopf { margin-top: 1.6rem; }
+.haus-liste { list-style: none; padding: 0; margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; }
+.haus-liste button { font: inherit; font-size: 1rem; color: var(--blau); background: none; border: 0; padding: .45rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(23, 50, 74, .3); text-underline-offset: .35em; }
+.haus-liste button:hover, .haus-liste button.an { text-decoration-color: var(--rot); text-decoration-thickness: 2px; }
+.haus-liste button.fertig { color: var(--grau); }
+
+/* Preise */
+.preise-teil { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 7rem); padding: clamp(4rem, 8vw, 8rem) var(--rand); align-items: start; }
+.preise-teil .vor { margin: 1.4rem 0; font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; }
+.preise-teil .quelle { margin-bottom: 1.2rem; }
+.p-wahl { display: flex; flex-wrap: wrap; gap: .5rem; }
+.p-wahl button { font: inherit; font-size: 1rem; color: var(--blau); background: var(--hell); border: 0; border-radius: 0; padding: .6rem .95rem; cursor: pointer; }
+.p-wahl button:hover { background: #e6dccb; }
+.p-wahl button[aria-pressed="true"] { background: var(--blau); color: #fff; }
+#preise-satz { margin-top: 1.6rem; color: var(--grau); font-size: 1rem; }
+#preise-bild { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.5rem, 1.5vw, 1.4rem); margin-top: .5rem; }
+#preise-bild { --hoch: 15rem; }
+#preise-bild li { margin: 0; }
+#preise-bild div { height: calc(var(--hoch) + 2.2rem); display: flex; flex-direction: column; justify-content: flex-end; }
+#preise-bild i { height: calc(var(--hoch) * var(--h, 0)); background: #8ea3b4; border-radius: 4px 4px 0 0; transition: height .45s cubic-bezier(.3, .8, .3, 1); }
+#preise-bild li:last-child i { background: var(--blau); }
+#preise-bild b { margin-bottom: .4rem; font: 500 clamp(.95rem, 1.5vw, 1.3rem)/1.2 "Space Grotesk", Arial, sans-serif; white-space: nowrap; }
+#preise-bild span { display: block; border-top: 2px solid var(--blau); padding-top: .5rem; }
+#preise-bild small { color: var(--grau); font-size: .9rem; line-height: 1.3; }
+#preise-regler { margin-top: 2rem; }
+#preise-regler label { display: block; margin-bottom: .6rem; }
+#preise-regler input { width: 100%; max-width: 34rem; height: 2rem; accent-color: var(--rot); }
+#preise-ergebnis { margin-top: 1.2rem; font: 500 clamp(1.25rem, 1.8vw, 1.6rem)/1.35 "Space Grotesk", Arial, sans-serif; letter-spacing: -.01em; max-width: 30em; min-height: 2.7em; }
+
+/* Wechsel: Einstieg auf der Startseite und Fahrplan */
+.wechsel { background: var(--rot); color: #fff; padding: clamp(3.5rem, 7vw, 7rem) var(--rand); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2rem clamp(2rem, 6vw, 7rem); align-items: end; }
+.wechsel h2 { font-size: clamp(2.1rem, 4.2vw, 4rem); }
+.wechsel .vor { margin-top: 1.4rem; font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; max-width: 30em; }
+.wechsel label { display: block; margin-bottom: .6rem; }
+.wechsel input { font: inherit; font-size: 1.3rem; width: 100%; padding: .8rem 1rem; border: 0; border-radius: 0; color: var(--blau); background: #fff; }
+.wechsel .knopf { background: var(--tief); width: 100%; margin-top: .8rem; }
+.wechsel .knopf:hover { background: var(--blau); }
+#fahrplan-form { background: var(--hell); padding: clamp(1.4rem, 2.5vw, 2.2rem); }
+#fahrplan-form p + p { margin-top: 1.1rem; }
+#fahrplan-form label { display: block; margin-bottom: .35rem; }
+#fahrplan-form input:not([type="checkbox"]) { font: inherit; color: var(--blau); background: #fff; border: 1px solid #8b99a5; border-radius: 0; padding: .7rem .8rem; width: 100%; max-width: 18rem; }
+#fahrplan-form .f-haken { display: flex; gap: .7rem; align-items: center; }
+#fahrplan-form .f-haken input { width: 1.4rem; height: 1.4rem; flex: none; accent-color: var(--rot); }
+#fahrplan-form .f-haken label { margin: 0; }
+#f-fehler:empty { display: none; }
+#f-fehler, .f-hinweis { border-left: 4px solid var(--rot); padding-left: 1rem; }
+#fahrplan-ergebnis > * + * { margin-top: 1.4rem; }
+#fahrplan-ergebnis h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); margin-top: 2.6rem; }
+.kapitel ol.f-liste { list-style: none; padding: 0; }
+.kapitel ol.f-liste li { display: grid; grid-template-columns: 11.5rem 1fr; gap: 0 1.5rem; padding: 1.1rem 0; margin: 0; border-top: 1px solid rgba(23, 50, 74, .2); }
+.f-liste time { font-family: "Space Grotesk", Arial, sans-serif; font-weight: 500; }
+.f-liste strong { font-weight: 600; }
+.f-liste p { color: var(--grau); margin-top: .2rem; }
+.f-liste .ziel { background: var(--blau); color: #fff; padding-left: 1rem !important; padding-right: 1rem !important; }
+.f-liste .ziel p { color: #d3dde6; }
+.f-art { font-size: .9rem; background: var(--hell); color: var(--blau); padding: .1em .5em; margin-left: .3em; }
+.f-briefe details { border-top: 1px solid rgba(23, 50, 74, .2); padding: 1rem 0; }
+.f-briefe details:last-child { border-bottom: 1px solid rgba(23, 50, 74, .2); }
+.f-briefe p { margin: .6rem 0 1.2rem; }
+.f-briefe summary { cursor: pointer; font: 500 1.25rem/1.4 "Space Grotesk", Arial, sans-serif; }
+.f-briefe textarea { width: 100%; margin-top: 1rem; font: 1rem/1.55 "Archivo", Arial, sans-serif; color: var(--blau); background: var(--hell); border: 0; border-radius: 0; padding: 1.2rem; resize: vertical; field-sizing: content; }
+.f-briefe .knoepfe { margin-top: 1rem; }
+#fahrplan-ergebnis .knopf.hell:hover { background: var(--hell); }
 
 /* Unterseiten */
 .auftakt { display: grid; grid-template-columns: 55fr 45fr; background: var(--blau); color: #fff; }
@@ -133,7 +226,12 @@ footer .themen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .8rem
 .schluss .auch { margin-top: 2.6rem; max-width: none; color: #d3dde6; }
 
 @media (max-width: 900px) {
-  .auftakt, .kapitel > section { grid-template-columns: 1fr; }
+  .auftakt, .kapitel > section, .preise-teil, .wechsel { grid-template-columns: minmax(0, 1fr); }
+  .haus { grid-template: "kopf" "bild" "rat" / minmax(0, 1fr); }
+  .haus-zeichnung { position: static; margin-top: 2rem; }
+  .haus-bild { max-height: none; }
+  .kapitel ol.f-liste li { grid-template-columns: 1fr; gap: .15rem; }
+  #preise-bild { --hoch: 11rem; }
   .auftakt > img { aspect-ratio: 16 / 9; height: auto; }
   .auftakt h1 { padding-top: 2.5rem; }
   .tafel table { font-size: 1rem; }
@@ -154,7 +252,14 @@ footer .themen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .8rem
 }
 @media (max-width: 420px) { .zahlen dl { gap: 2rem 1.2rem; } .zahlen dt { font-size: 1.9rem; } .zahlen dd { font-size: 1rem; } }
 @media (max-width: 370px) { .buehne h1, .gross, .auftakt h1 { font-size: 2rem; } .kapitel h2 { font-size: 1.6rem; } }
+@media (max-width: 480px) { #preise-bild small { display: none; } #preise-bild b { font-size: .88rem; letter-spacing: -.03em; } .haus-wahl button { flex: 1 1 40%; padding: .75rem .6rem; } }
+@media print {
+  .kopf, .auftakt, .schluss, footer, .stand, .kapitel > section:not(#fahrplan), #fahrplan-form, #fahrplan .knoepfe, .f-briefe, #fahrplan h2, #fahrplan > div > p { display: none !important; }
+  .kapitel, .kapitel > section { display: block; padding: 0; }
+  .f-liste li { break-inside: avoid; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .teil, #preise-bild i { transition: none; }
   html { scroll-behavior: auto; }
   .gang { height: auto; }
   .buehne { position: relative; top: 0; }
